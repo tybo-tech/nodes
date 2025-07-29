@@ -1,0 +1,79 @@
+[
+  {
+    "type": "header",
+    "version": "5.2.2",
+    "comment": "Export to JSON plugin for PHPMyAdmin"
+  },
+  { "type": "database", "name": "docker" },
+  {
+    "type": "table",
+    "name": "nodes",
+    "database": "docker",
+    "data": [
+      {
+        "id": "2",
+        "type": "collection",
+        "data": "{\"name\": \"Companies\", \"type\": \"collection\", \"fields\": [{\"key\": \"name_md9v74t7_kwgzae\", \"type\": \"text\", \"label\": \"Name\", \"options\": [], \"multiple\": false, \"required\": false, \"placeholder\": \"\", \"defaultValue\": \"\"}, {\"key\": \"reg_no_mda88bpl_5mce66\", \"type\": \"text\", \"label\": \"Reg No\", \"options\": [], \"multiple\": false, \"required\": false, \"placeholder\": \"\", \"defaultValue\": \"\"}, {\"key\": \"v_mda8r0nk_3dlq0y\", \"type\": \"date\", \"label\": \"Visit Date\", \"options\": [], \"multiple\": false, \"required\": false, \"placeholder\": \"\", \"defaultValue\": \"\"}, {\"key\": \"director_mdabcvaj_2fn8w6\", \"type\": \"select\", \"label\": \"Director\", \"source\": \"collection\", \"options\": [], \"multiple\": false, \"required\": false, \"labelField\": \"name_md9v8h1j_ibw4kb\", \"valueField\": \"id\", \"placeholder\": \"\", \"defaultValue\": \"\", \"sourceCollectionId\": \"4\"}], \"groups\": [], \"targetType\": \"custom\"}",
+        "parent_id": null,
+        "created_at": "2025-07-19 06:26:44",
+        "updated_at": "2025-07-19 13:59:08"
+      },
+      {
+        "id": "4",
+        "type": "collection",
+        "data": "{\"name\": \"Users\", \"type\": \"collection\", \"fields\": [{\"key\": \"name_md9v8h1j_ibw4kb\", \"type\": \"text\", \"label\": \"Name\", \"options\": [], \"multiple\": false, \"required\": false, \"placeholder\": \"\", \"defaultValue\": \"\"}, {\"key\": \"e_md9v8pyl_l19vwf\", \"type\": \"text\", \"label\": \"Email\", \"options\": [], \"multiple\": false, \"required\": false, \"placeholder\": \"\", \"defaultValue\": \"\"}, {\"key\": \"p_md9v8u74_mc1k77\", \"type\": \"text\", \"label\": \"Password\", \"options\": [], \"multiple\": false, \"required\": false, \"placeholder\": \"\", \"defaultValue\": \"\"}, {\"key\": \"p_mda04vyv_9v4wqk\", \"type\": \"text\", \"label\": \"Phone\", \"options\": [], \"multiple\": false, \"required\": false, \"placeholder\": \"\", \"defaultValue\": \"\"}], \"groups\": [], \"targetType\": \"custom\"}",
+        "parent_id": null,
+        "created_at": "2025-07-19 06:27:43",
+        "updated_at": "2025-07-19 08:44:44"
+      },
+      {
+        "id": "6",
+        "type": "custom",
+        "data": "{\"name_md9v74t7_kwgzae\": \"saddad\"}",
+        "parent_id": null,
+        "created_at": "2025-07-19 10:58:53",
+        "updated_at": "2025-07-19 10:58:53"
+      },
+      {
+        "id": "8",
+        "type": "2",
+        "data": "{\"v_mda8r0nk_3dlq0y\": \"2025-07-19\", \"name_md9v74t7_kwgzae\": \"Tybo Solution (Pty) Ltd\", \"reg_no_mda88bpl_5mce66\": \"189-878 SVL\", \"director_mdabcvaj_2fn8w6\": \"14\"}",
+        "parent_id": null,
+        "created_at": "2025-07-19 11:04:11",
+        "updated_at": "2025-07-19 13:59:21"
+      },
+      {
+        "id": "10",
+        "type": "2",
+        "data": "{\"v_mda8r0nk_3dlq0y\": \"\", \"name_md9v74t7_kwgzae\": \"Kiti Group Limited\", \"reg_no_mda88bpl_5mce66\": \"\", \"director_mdabcvaj_2fn8w6\": \"16\"}",
+        "parent_id": null,
+        "created_at": "2025-07-19 11:05:50",
+        "updated_at": "2025-07-20 05:34:17"
+      },
+      {
+        "id": "12",
+        "type": "2",
+        "data": "{\"v_mda8r0nk_3dlq0y\": \"\", \"name_md9v74t7_kwgzae\": \"Mhlanti Works\", \"reg_no_mda88bpl_5mce66\": \"200-878 SVL\", \"director_mdabcvaj_2fn8w6\": \"16\"}",
+        "parent_id": null,
+        "created_at": "2025-07-19 12:35:04",
+        "updated_at": "2025-07-20 05:34:21"
+      },
+      {
+        "id": "14",
+        "type": "4",
+        "data": "{\"e_md9v8pyl_l19vwf\": \"accountstt@tybo.co.za\", \"p_md9v8u74_mc1k77\": \"123\", \"p_mda04vyv_9v4wqk\": \"0842529472\", \"name_md9v8h1j_ibw4kb\": \"Ndumiso Mthembu\"}",
+        "parent_id": null,
+        "created_at": "2025-07-19 12:41:04",
+        "updated_at": "2025-07-19 12:41:04"
+      },
+      {
+        "id": "16",
+        "type": "4",
+        "data": "{\"e_md9v8pyl_l19vwf\": \"james@mail.com\", \"p_md9v8u74_mc1k77\": \"1454778788\", \"p_mda04vyv_9v4wqk\": \"08425229472\", \"name_md9v8h1j_ibw4kb\": \"James\"}",
+        "parent_id": null,
+        "created_at": "2025-07-20 05:34:09",
+        "updated_at": "2025-07-20 05:34:09"
+      }
+    ]
+  }
+]
