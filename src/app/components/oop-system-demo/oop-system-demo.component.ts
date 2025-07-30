@@ -10,10 +10,10 @@ import { IHydratedNode, INode } from '../../../models/schema';
   template: `
     <div class="p-6 bg-white rounded-lg shadow-lg">
       <h2 class="text-2xl font-bold mb-6 text-gray-800">🚀 OOP System Demo</h2>
-      
+
       <!-- Test Results -->
       <div class="space-y-6">
-        
+
         <!-- System Status -->
         <div class="bg-blue-50 rounded-lg p-4">
           <h3 class="text-lg font-semibold text-blue-800 mb-3">System Status</h3>
@@ -37,7 +37,7 @@ import { IHydratedNode, INode } from '../../../models/schema';
           <div class="bg-white rounded p-3">
             <div class="text-sm text-gray-600 mb-2">Node ID: {{ sampleNode.id }}</div>
             <div class="text-sm text-gray-600 mb-2">Type: {{ sampleNode.type }}</div>
-            
+
             <!-- Raw Data Fields -->
             <div class="mb-4">
               <h4 class="font-semibold text-gray-700 mb-2">Raw Data Fields:</h4>
@@ -99,18 +99,18 @@ import { IHydratedNode, INode } from '../../../models/schema';
 
         <!-- Actions -->
         <div class="flex space-x-4">
-          <button 
+          <button
             (click)="loadSampleData()"
             class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
             Load Sample Data
           </button>
-          <button 
+          <button
             (click)="testRelationshipSave()"
             [disabled]="!sampleNode"
             class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 disabled:opacity-50">
             Test Relationship Save
           </button>
-          <button 
+          <button
             (click)="runValidation()"
             class="px-4 py-2 bg-purple-600 text-white rounded hover:bg-purple-700">
             Run System Validation
@@ -121,7 +121,7 @@ import { IHydratedNode, INode } from '../../../models/schema';
         <div class="bg-gray-50 rounded-lg p-4" *ngIf="testResults.length > 0">
           <h3 class="text-lg font-semibold text-gray-800 mb-3">Test Results</h3>
           <div class="space-y-2">
-            <div *ngFor="let result of testResults" 
+            <div *ngFor="let result of testResults"
                  class="text-sm p-2 rounded"
                  [class]="result.success ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'">
               <span class="font-mono mr-2">{{ result.success ? '✅' : '❌' }}</span>
@@ -151,18 +151,18 @@ export class OopSystemDemoComponent implements OnInit {
 
   loadSampleData() {
     this.testResults = [];
-    
+
     // Try to load any node to demonstrate hydrated fields
     this.nodeService.getNodes().subscribe(
       (nodes) => {
         if (nodes.length > 0) {
           // Find a node that might have relationship fields
-          const nodeWithRelationships = nodes.find(node => 
+          const nodeWithRelationships = nodes.find(node =>
             node.data && Object.keys(node.data).some(key => key.startsWith('__'))
           );
-          
+
           this.sampleNode = nodeWithRelationships || nodes[0];
-          
+
           this.testResults.push({
             success: true,
             message: `Loaded sample node (ID: ${this.sampleNode.id}) with ${this.getHydratedFields(this.sampleNode).length} hydrated relationships`
@@ -187,7 +187,7 @@ export class OopSystemDemoComponent implements OnInit {
     if (!this.sampleNode) return;
 
     // Create a test node with relationship data
-    const testNode: Partial<INode> = {
+    const testNode: INode<any> = {
       type: 'test-relationship',
       data: {
         name: 'Test Relationship Node',
@@ -202,7 +202,7 @@ export class OopSystemDemoComponent implements OnInit {
           success: true,
           message: `Successfully created test node with relationship data (ID: ${createdNode.id})`
         });
-        
+
         // Load it back to see hydrated data
         if (createdNode.id) {
           this.nodeService.getNodeById(createdNode.id).subscribe(
@@ -271,7 +271,7 @@ export class OopSystemDemoComponent implements OnInit {
 
   getRawFields(node: IHydratedNode): Array<{key: string, value: any}> {
     if (!node.data) return [];
-    
+
     return Object.keys(node.data)
       .filter(key => !key.startsWith('__'))
       .map(key => ({
@@ -282,7 +282,7 @@ export class OopSystemDemoComponent implements OnInit {
 
   getHydratedFields(node: IHydratedNode): Array<{key: string, displayValue: string}> {
     if (!node.data) return [];
-    
+
     return Object.keys(node.data)
       .filter(key => key.startsWith('__'))
       .map(key => ({
@@ -299,15 +299,15 @@ export class OopSystemDemoComponent implements OnInit {
 
   private formatHydratedValue(value: any): string {
     if (!value) return 'null';
-    
+
     if (Array.isArray(value)) {
       return `Array of ${value.length} items: ${value.map(item => item.name || item.id || 'Unknown').join(', ')}`;
     }
-    
+
     if (typeof value === 'object') {
       return `Object: ${value.name || value.label || value.id || 'Unknown'}`;
     }
-    
+
     return String(value);
   }
 }

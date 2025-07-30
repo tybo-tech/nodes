@@ -1,9 +1,9 @@
 // schema.ts
 
-export interface INode {
+export interface INode<T = any> {
   id?: number;
   type: string; // e.g., "company", "director", "collection", "view"
-  data: any; // actual content for this node (can be form data, schema, or view config)
+  data: T; // actual content for this node (can be form data, schema, or view config)
   parent_id?: number | null;
   created_at?: string;
   updated_at?: string;
@@ -35,13 +35,13 @@ export interface IField {
   defaultValue?: any;
   multiple?: boolean; // For multi-select, checkboxes, etc.
   groupId?: string; // ID of the group this field belongs to
-  
+
   // Dynamic collection-based options for relationships
   source?: 'static' | 'collection'; // Source type for select options
   sourceCollectionId?: number; // ID of collection to load options from
   labelField?: string; // Field in source collection to use as label
   valueField?: string; // Always 'id' for collection-based options
-  
+
   // Reverse relationship configuration
   reverseField?: string; // Field name in target collection for bidirectional sync
 }

@@ -11,7 +11,7 @@ export interface TableColumn {
   groupId?: string;
   required?: boolean;
   options?: string[];
-  
+
   // Collection-based options
   source?: 'static' | 'collection';
   sourceCollectionId?: number;
@@ -36,12 +36,12 @@ export class TableConfigurationService {
   /**
    * Generate table configuration from collection schema
    */
-  generateTableConfig(collection: INode): TableConfiguration {
+  generateTableConfig(collection: INode<ICollection>): TableConfiguration {
     if (!collection?.data || collection.type !== 'collection') {
       return this.getDefaultTableConfig();
     }
 
-    const collectionData = collection.data as ICollection;
+    const collectionData = collection.data;
     const columns: TableColumn[] = [];
     const groupedColumns: { [groupId: string]: TableColumn[] } = {};
 
@@ -76,8 +76,8 @@ export class TableConfigurationService {
     }
 
     // Sort groups by order
-    const sortedGroups = collectionData.groups ? 
-      [...collectionData.groups].sort((a, b) => (a.order || 0) - (b.order || 0)) : 
+    const sortedGroups = collectionData.groups ?
+      [...collectionData.groups].sort((a, b) => (a.order || 0) - (b.order || 0)) :
       [];
 
     return {
@@ -202,7 +202,7 @@ export class TableConfigurationService {
     // Check if this is a relationship field with hydrated data
     const hydratedKey = `__${column.key}`;
     const hydratedValue = data[hydratedKey];
-    
+
     // If hydrated data exists, use it for display
     if (hydratedValue) {
       return this.getHydratedDisplayValue(hydratedValue, column);
@@ -213,7 +213,7 @@ export class TableConfigurationService {
     switch (column.type) {
       case 'checkbox':
         return value ? 'Yes' : 'No';
-      
+
       case 'select':
         // If this is a collection-based select, the raw value is an ID
         if (column.source === 'collection') {
@@ -224,22 +224,22 @@ export class TableConfigurationService {
           return column.options.includes(value) ? value : `${value} (custom)`;
         }
         return value;
-      
+
       case 'date':
         return new Date(value).toLocaleDateString();
-      
+
       case 'json':
         if (typeof value === 'object') {
           return JSON.stringify(value).substring(0, 50) + '...';
         }
         return String(value);
-      
+
       case 'textarea':
         return String(value).substring(0, 100) + (String(value).length > 100 ? '...' : '');
-      
+
       case 'number':
         return Number(value).toLocaleString();
-      
+
       default:
         return String(value);
     }
@@ -254,9 +254,9 @@ export class TableConfigurationService {
     // Handle multiple relationships (arrays)
     if (Array.isArray(hydratedValue)) {
       if (hydratedValue.length === 0) return '-';
-      
+
       const displayValues = hydratedValue.map(item => this.extractLabelFromItem(item, column.labelField));
-      
+
       return displayValues.join(', ');
     }
 
@@ -283,7 +283,7 @@ export class TableConfigurationService {
     // Try common name patterns
     const nameCandidates = [
       'name',
-      'title', 
+      'title',
       'label',
       // Auto-detect name_* fields
       ...Object.keys(item).filter(key => key.startsWith('name_'))
@@ -308,12 +308,12 @@ export class TableConfigurationService {
     }
 
     const viewData = viewNode.data;
-    
+
     // Filter columns to only show those specified in the view
     if (viewData.fields && Array.isArray(viewData.fields)) {
       const allowedFields = new Set(['id', 'type', 'created_at', ...viewData.fields]);
       const filteredColumns = baseConfig.columns.filter(col => allowedFields.has(col.key));
-      
+
       return {
         ...baseConfig,
         columns: filteredColumns,
@@ -329,7 +329,7 @@ export class TableConfigurationService {
    */
   getColumnClasses(column: TableColumn): string {
     const baseClasses = 'px-6 py-4 whitespace-nowrap text-sm';
-    
+
     switch (column.type) {
       case 'number':
         return `${baseClasses} text-right text-gray-900 font-mono`;
@@ -351,7 +351,7 @@ export class TableConfigurationService {
    */
   getHeaderClasses(column: TableColumn): string {
     const baseClasses = 'px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider';
-    
+
     switch (column.type) {
       case 'number':
         return `${baseClasses} text-right`;

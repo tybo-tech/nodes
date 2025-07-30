@@ -31,18 +31,18 @@ export class NodeService {
   getNodes(type?: string, parentId?: number): Observable<IHydratedNode[]> {
     let url = `${this.apiUrl}/get-nodes.php`;
     const params: string[] = [];
-    
+
     if (type) {
       params.push(`type=${encodeURIComponent(type)}`);
     }
     if (parentId !== undefined) {
       params.push(`parentId=${parentId}`);
     }
-    
+
     if (params.length > 0) {
       url += `?${params.join('&')}`;
     }
-    
+
     return this.http.get<IHydratedNode[]>(url);
   }
 
@@ -52,7 +52,7 @@ export class NodeService {
   }
 
   // Add a new node
-  addNode(node: Partial<INode>): Observable<IHydratedNode> {
+  addNode(node:INode): Observable<IHydratedNode> {
     const url = `${this.apiUrl}/add-node.php`;
     const cleanNode = this.cleanDataForSave(node);
     return this.http.post<IHydratedNode>(url, cleanNode);
@@ -66,7 +66,7 @@ export class NodeService {
   }
 
   // Save helper (auto decides add/update)
-  saveNode(node: INode | Partial<INode>): Observable<IHydratedNode> {
+  saveNode(node: INode |INode): Observable<IHydratedNode> {
     return node.id ? this.updateNode(node as INode) : this.addNode(node);
   }
 
@@ -77,7 +77,7 @@ export class NodeService {
   }
 
   // Batch add multiple nodes
-  addNodesBatch(nodes: Partial<INode>[]): Observable<INode[]> {
+  addNodesBatch(nodes:INode[]): Observable<INode[]> {
     const url = `${this.apiUrl}/add-nodes-batch.php`;
     return this.http.post<INode[]>(url, { items: nodes });
   }
@@ -100,9 +100,9 @@ export class NodeService {
   // Clean hydrated fields before saving (removes __ prefixed fields and ensures proper array formatting)
   private cleanDataForSave(node: any): any {
     if (!node) return node;
-    
+
     const cleanNode = { ...node };
-    
+
     // Clean data object if it exists
     if (cleanNode.data && typeof cleanNode.data === 'object') {
       const cleanData = { ...cleanNode.data };
@@ -113,7 +113,7 @@ export class NodeService {
       });
       cleanNode.data = cleanData;
     }
-    
+
     return cleanNode;
   }
 
@@ -124,7 +124,7 @@ export class NodeService {
     }
 
     const cleanData = { ...data };
-    
+
     multiSelectFields.forEach(fieldKey => {
       if (cleanData.hasOwnProperty(fieldKey)) {
         const value = cleanData[fieldKey];
@@ -134,7 +134,7 @@ export class NodeService {
             cleanData[fieldKey] = [value];
           }
           // Filter out empty values from array
-          cleanData[fieldKey] = cleanData[fieldKey].filter((v: any) => 
+          cleanData[fieldKey] = cleanData[fieldKey].filter((v: any) =>
             v !== null && v !== undefined && v !== ''
           );
         } else {
@@ -151,7 +151,7 @@ export class NodeService {
   getDisplayValue(fieldKey: string, nodeData: any, labelField: string = 'name'): string {
     const hydratedKey = `__${fieldKey}`;
     const hydratedValue = nodeData[hydratedKey];
-    
+
     if (hydratedValue) {
       if (Array.isArray(hydratedValue)) {
         // Multi-relationship
@@ -161,7 +161,7 @@ export class NodeService {
         return this.extractLabelFromItem(hydratedValue, labelField);
       }
     }
-    
+
     return nodeData[fieldKey] || '';
   }
 
@@ -177,7 +177,7 @@ export class NodeService {
     // Try common name patterns
     const nameCandidates = [
       'name',
-      'title', 
+      'title',
       'label',
       // Auto-detect name_* fields
       ...Object.keys(item).filter(key => key.startsWith('name_'))

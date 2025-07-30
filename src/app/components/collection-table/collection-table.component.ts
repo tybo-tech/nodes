@@ -1,6 +1,6 @@
 import { Component, Input, OnChanges, SimpleChanges, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { INode } from '../../../models/schema';
+import { ICollection, INode } from '../../../models/schema';
 import { TableConfigurationService, TableConfiguration, TableColumn } from '../../services/table-configuration.service';
 import { LucideAngularModule, Check, X, Edit, Trash2, FileText, Calendar, Type, Hash, CheckSquare, Mail, Phone, Link, Image, MapPin, Clock, Palette, User, Tag } from 'lucide-angular';
 
@@ -12,15 +12,15 @@ import { LucideAngularModule, Check, X, Edit, Trash2, FileText, Calendar, Type, 
   styleUrls: ['./collection-table.component.scss']
 })
 export class CollectionTableComponent implements OnChanges {
-  @Input() collection: INode | null = null;
+  @Input() collection: INode<ICollection> | null = null;
   @Input() collectionData: INode[] = [];
   @Input() selectedView: INode | null = null; // For view-based filtering
-  
+
   // Output events for parent component to handle
   @Output() selectRow = new EventEmitter<INode>();
   @Output() editRow = new EventEmitter<INode>();
   @Output() deleteRow = new EventEmitter<INode>();
-  
+
   // Local data for template
   displayData: INode[] = [];
   selectedNode: INode | null = null;
@@ -32,7 +32,7 @@ export class CollectionTableComponent implements OnChanges {
   readonly EditIcon = Edit;
   readonly TrashIcon = Trash2;
   readonly FileTextIcon = FileText;
-  
+
   // Type-specific icons
   readonly CalendarIcon = Calendar;
   readonly TypeIcon = Type;
@@ -106,12 +106,12 @@ export class CollectionTableComponent implements OnChanges {
     if (this.collection) {
       // Generate base configuration from collection schema
       this.tableConfig = this.tableConfigService.generateTableConfig(this.collection);
-      
+
       // Apply view configuration if a view is selected
       if (this.selectedView) {
         this.tableConfig = this.tableConfigService.applyViewConfig(this.tableConfig, this.selectedView);
       }
-      
+
       console.log('Table configuration updated:', this.tableConfig);
     } else {
       this.tableConfig = null;
@@ -163,7 +163,7 @@ export class CollectionTableComponent implements OnChanges {
   // Legacy methods for fallback when no table config is available
   getDataKeys(nodes: INode[]): string[] {
     if (!nodes || nodes.length === 0) return [];
-    
+
     // Get all unique keys from all node data objects
     const allKeys = new Set<string>();
     nodes.forEach(node => {
@@ -171,13 +171,13 @@ export class CollectionTableComponent implements OnChanges {
         Object.keys(node.data).forEach(key => allKeys.add(key));
       }
     });
-    
+
     return Array.from(allKeys).slice(0, 5); // Limit to first 5 keys for table display
   }
 
   getLegacyDisplayValue(data: any, key: string): string {
     if (!data || typeof data !== 'object') return '';
-    
+
     const value = data[key];
     if (value === null || value === undefined) return '';
     if (typeof value === 'object') return JSON.stringify(value);

@@ -1,7 +1,15 @@
-import { Component, EventEmitter, Input, Output, OnInit, OnChanges, SimpleChanges } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  Output,
+  OnInit,
+  OnChanges,
+  SimpleChanges,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { INode, ICollection, IField, IGroup } from '../../../models/schema';
+import { INode, IField, IGroup, ICollection } from '../../../models/schema';
 import { NodeService } from '../../../services';
 import { LucideAngularModule, X, RotateCw } from 'lucide-angular';
 import { GroupManagerComponent } from './group-manager/group-manager.component';
@@ -10,9 +18,15 @@ import { FieldManagerComponent } from './field-manager/field-manager.component';
 @Component({
   selector: 'app-collection-form',
   standalone: true,
-  imports: [CommonModule, FormsModule, LucideAngularModule, GroupManagerComponent, FieldManagerComponent],
+  imports: [
+    CommonModule,
+    FormsModule,
+    LucideAngularModule,
+    GroupManagerComponent,
+    FieldManagerComponent,
+  ],
   templateUrl: './collection-form.component.html',
-  styleUrls: ['./collection-form.component.scss']
+  styleUrls: ['./collection-form.component.scss'],
 })
 export class CollectionFormComponent implements OnInit, OnChanges {
   @Input() existingCollection: INode | null = null;
@@ -54,7 +68,7 @@ export class CollectionFormComponent implements OnInit, OnChanges {
 
   private loadExistingCollection() {
     if (this.existingCollection?.data) {
-      const collection = this.existingCollection.data as ICollection;
+      const collection = this.existingCollection.data;
       this.collectionName = collection.name;
       this.fields = [...collection.fields];
       this.groups = collection.groups ? [...collection.groups] : [];
@@ -87,25 +101,39 @@ export class CollectionFormComponent implements OnInit, OnChanges {
 
     try {
       const collectionData: ICollection = {
-        type: 'collection',
         name: this.collectionName.trim(),
+        type: 'collection',
         targetType: 'custom',
         groups: this.groups,
-        fields: this.fields
+        fields: this.fields,
       };
 
       let savedNode: INode;
 
       if (this.existingCollection?.id) {
         // Update existing collection
-        const updatedNode: INode = {
+        const updatedNode: INode<ICollection> = {
           ...this.existingCollection,
-          data: collectionData
+          data: collectionData,
         };
-        savedNode = await this.nodeService.updateNode(updatedNode).toPromise() as INode;
+        savedNode = (await this.nodeService
+          .updateNode(updatedNode)
+          .toPromise()) as INode;
       } else {
         // Create new collection
-        savedNode = await this.nodeService.addNode(collectionData).toPromise() as INode;
+        const newNode: INode<ICollection> = {
+          type: 'collection' as const,
+          data: {
+            name: this.collectionName.trim(),
+            type: 'collection',
+            targetType: 'custom',
+            groups: this.groups,
+            fields: this.fields,
+          },
+        };
+        savedNode = (await this.nodeService
+          .addNode(newNode)
+          .toPromise()) as INode;
       }
 
       this.saved.emit(savedNode);
@@ -125,11 +153,12 @@ export class CollectionFormComponent implements OnInit, OnChanges {
 
   // Validation
   isFormValid(): boolean {
-    const isValid = !!(
-      this.collectionName.trim()
-      // Note: Fields are optional - a collection can exist without fields initially
-    );
-    
+    const isValid =
+      !!(
+        this.collectionName.trim()
+        // Note: Fields are optional - a collection can exist without fields initially
+      );
+
     // Debug logging to help troubleshoot form validation
     console.log('Form validation:', {
       collectionName: this.collectionName,
@@ -138,9 +167,9 @@ export class CollectionFormComponent implements OnInit, OnChanges {
       fieldsLength: this.fields.length,
       groupsLength: this.groups.length,
       isValid,
-      isLoading: this.isLoading
+      isLoading: this.isLoading,
     });
-    
+
     return isValid;
   }
 }
