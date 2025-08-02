@@ -8,38 +8,19 @@ import {
   OnInit,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import {
-  ReactiveFormsModule,
-  FormBuilder,
-  FormGroup,
-  Validators,
-  FormControl,
-  ValidatorFn,
-  AbstractControl,
-  ValidationErrors,
-} from '@angular/forms';
+import { AbstractControl, FormBuilder, FormControl, FormGroup, ReactiveFormsModule, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
 import { INode, ICollection, IField, IGroup } from '../../../models/schema';
-import { NodeService } from '../../../services/node.service';
+import { DynamicFormService, DynamicFormConfig, FormGroupConfig } from '../../services/dynamic-form.service';
+import { FormGroupRendererComponent } from '../form-group-renderer/form-group-renderer.component';
+import { NodeService } from '../../../services';
 import { MultiSelectComponent } from '../multi-select/multi-select.component';
-
-export interface FormGroupConfig {
-  group: IGroup;
-  fields: IField[];
-  formGroup: FormGroup;
-}
 
 @Component({
   selector: 'app-dynamic-form',
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule, MultiSelectComponent],
   templateUrl: './dynamic-form.component.html',
-  styles: [
-    `
-      :host {
-        z-index: 1000;
-      }
-    `,
-  ],
+  styleUrls: ['./dynamic-form.component.scss'],
 })
 export class DynamicFormComponent implements OnChanges, OnInit {
   @Input() isVisible: boolean = false;

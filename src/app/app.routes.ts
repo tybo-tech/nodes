@@ -6,6 +6,7 @@ import { OopSystemDemoComponent } from './components/oop-system-demo/oop-system-
 import { MultipleDropdownTestComponent } from './components/multiple-dropdown-test/multiple-dropdown-test.component';
 import { MultiSelectDemoComponent } from './components/multi-select-demo/multi-select-demo.component';
 import { BusinessReportComponent } from './components/business-report/business-report.component';
+import { StandaloneFormComponent } from './components/standalone-form/standalone-form.component';
 
 export const routes: Routes = [
   {
@@ -47,5 +48,11 @@ export const routes: Routes = [
         component: BusinessReportComponent,
       },
     ],
+  },
+
+  // Standalone form route (outside app shell for external users)
+  {
+    path: 'form/:collectionId',
+    component: StandaloneFormComponent,
   },
 ];

@@ -13,24 +13,24 @@ import { DynamicFormComponent } from '../dynamic-form/dynamic-form.component';
   template: `
     <div class="p-6 max-w-7xl mx-auto">
       <h1 class="text-3xl font-bold text-gray-900 mb-8">Dynamic Table Configuration Demo</h1>
-      
+
       <!-- Demo Controls -->
       <div class="mb-8 bg-white rounded-lg border border-gray-200 p-6">
         <h2 class="text-xl font-semibold text-gray-800 mb-4">Collection Selector</h2>
         <div class="flex space-x-4">
-          <button 
+          <button
             (click)="loadCompanyDemo()"
             [class]="selectedDemo === 'company' ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-700'"
             class="px-4 py-2 rounded-md font-medium transition-colors">
             Company Collection
           </button>
-          <button 
+          <button
             (click)="loadDirectorDemo()"
             [class]="selectedDemo === 'director' ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-700'"
             class="px-4 py-2 rounded-md font-medium transition-colors">
             Director Collection
           </button>
-          <button 
+          <button
             (click)="loadEmptyDemo()"
             [class]="selectedDemo === 'empty' ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-700'"
             class="px-4 py-2 rounded-md font-medium transition-colors">
@@ -44,15 +44,15 @@ import { DynamicFormComponent } from '../dynamic-form/dynamic-form.component';
         <h3 class="text-lg font-medium text-blue-900 mb-2">Collection Schema</h3>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
           <div>
-            <span class="font-medium text-blue-800">Name:</span> 
+            <span class="font-medium text-blue-800">Name:</span>
             {{ currentCollection.data?.name }}
           </div>
           <div>
-            <span class="font-medium text-blue-800">Target Type:</span> 
+            <span class="font-medium text-blue-800">Target Type:</span>
             {{ currentCollection.data?.targetType }}
           </div>
           <div>
-            <span class="font-medium text-blue-800">Fields:</span> 
+            <span class="font-medium text-blue-800">Fields:</span>
             {{ currentCollection.data?.fields?.length || 0 }}
           </div>
         </div>
@@ -101,7 +101,7 @@ import { DynamicFormComponent } from '../dynamic-form/dynamic-form.component';
 
       <!-- Toggle Debug -->
       <div class="mt-4 text-center">
-        <button 
+        <button
           (click)="debugMode = !debugMode"
           class="text-sm text-gray-500 hover:text-gray-700">
           {{ debugMode ? 'Hide' : 'Show' }} Debug Info
@@ -209,9 +209,9 @@ export class TableDemoComponent implements OnInit {
 
   onFormSave(formResult: any) {
     console.log('Form saved in demo:', formResult);
-    
+
     const { data, isEdit, originalRecord } = formResult;
-    
+
     if (isEdit && originalRecord) {
       // Simulate updating existing record
       const index = this.collectionData.findIndex(item => item.id === originalRecord.id);
@@ -234,7 +234,7 @@ export class TableDemoComponent implements OnInit {
       this.collectionData = [...this.collectionData, newRecord];
       console.log('New record added to demo data:', newRecord);
     }
-    
+
     // Close the modal
     this.showFormModal = false;
     this.editingRecord = null;
