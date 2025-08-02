@@ -5,6 +5,7 @@ require_once 'CollectionResolver.php';
 require_once 'RelationshipResolver.php';
 require_once 'ReverseRelationshipSync.php';
 require_once 'ValidationService.php';
+require_once 'MetaValueSyncService.php';
 
 class NodeSaver
 {
@@ -13,6 +14,7 @@ class NodeSaver
     private $relationshipResolver;
     private $reverseSync;
     private $validationService;
+    private $metaSync;
     private $db;
 
     public function __construct($db)
@@ -23,6 +25,7 @@ class NodeSaver
         $this->relationshipResolver = new RelationshipResolver($db);
         $this->reverseSync = new ReverseRelationshipSync($db);
         $this->validationService = new ValidationService($db);
+        $this->metaSync = new MetaValueSyncService($db);
     }
 
     /**
@@ -50,6 +53,13 @@ class NodeSaver
 
             // Save the node
             $nodeId = $this->nodeRepository->add($type, $data, $parentId);
+
+            // Sync to meta_values table
+            $this->metaSync->sync([
+                'id' => $nodeId,
+                'type' => $type,
+                'data' => $data
+            ]);
 
             // Sync reverse relationships if it's a data node with relationships
             if ($type !== 'collection') {
@@ -104,6 +114,13 @@ class NodeSaver
             if (!$success) {
                 throw new Exception("Failed to update node");
             }
+
+            // Sync to meta_values table
+            $this->metaSync->sync([
+                'id' => $nodeId,
+                'type' => $type,
+                'data' => $data
+            ]);
 
             // Sync reverse relationships if it's a data node with relationships
             if ($type !== 'collection') {
@@ -259,6 +276,14 @@ class NodeSaver
             // Sync reverse relationships for all nodes after creation
             foreach ($results as $index => $nodeId) {
                 $item = $items[$index];
+
+                // Sync to meta_values table
+                $this->metaSync->sync([
+                    'id' => $nodeId,
+                    'type' => $item['type'],
+                    'data' => $item['data']
+                ]);
+
                 if ($item['type'] !== 'collection') {
                     $this->reverseSync->syncReverse($nodeId, $item['data']);
                 }
@@ -329,9 +354,18 @@ class NodeSaver
                 $data = $item['data'];
                 $existingNode = $this->nodeRepository->getById($nodeId);
 
-                if ($existingNode && $existingNode['type'] !== 'collection') {
-                    $oldData = $oldDataMap[$nodeId] ?? [];
-                    $this->reverseSync->syncReverse($nodeId, $data, $oldData);
+                if ($existingNode) {
+                    // Sync to meta_values table
+                    $this->metaSync->sync([
+                        'id' => $nodeId,
+                        'type' => $existingNode['type'],
+                        'data' => $data
+                    ]);
+
+                    if ($existingNode['type'] !== 'collection') {
+                        $oldData = $oldDataMap[$nodeId] ?? [];
+                        $this->reverseSync->syncReverse($nodeId, $data, $oldData);
+                    }
                 }
             }
 

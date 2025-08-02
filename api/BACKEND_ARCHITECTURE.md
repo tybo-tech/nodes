@@ -19,12 +19,50 @@
 -- Core node storage with JSON data
 CREATE TABLE `nodes` (
   `id` int NOT NULL AUTO_INCREMENT,
-  `type` varchar(50) DEFAULT NULL,        -- e.g., 'collection', 'company', 'director'
+  `type` varchar(50) DEFA## 🚀 Key Features & Benefits
+
+### **✨ Dynamic Schema Support**
+- **Runtime collection creation** - No database schema changes needed
+- **Flexible field types** - Text, numbers, dates, relationships, JSON objects
+- **Group organization** - Logical field grouping for complex forms
+
+### **🔗 Intelligent Relationship Management**
+- **Automatic hydration** - Related data populated transparently
+- **Bidirectional sync** - Reverse relationships maintained automatically
+- **Performance optimized** - Cached schemas and batch operations
+
+### **🔍 Advanced Meta Values System**
+- **Automatic field extraction** - All data fields indexed for fast searching
+- **SQL-based querying** - Efficient searches without JSON parsing
+- **Multi-criteria searches** - Complex filtering with optimal performance
+- **Statistics and analytics** - Comprehensive data insights
+- **Orphan cleanup** - Automatic maintenance of data integrity
+
+### **🛡️ Enterprise-Grade Reliability**    -- e.g., 'collection', 'company', 'director'
   `data` json DEFAULT NULL,               -- Flexible JSON storage
   `parent_id` int DEFAULT NULL,           -- Hierarchical relationships
   `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
   `updated_at` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`)
+);
+
+-- Enhanced meta values table for efficient querying
+CREATE TABLE `meta_values` (
+  `id` INT NOT NULL AUTO_INCREMENT,
+  `node_id` INT NOT NULL,
+  `collection_id` INT,
+  `key` VARCHAR(255),
+  `value` TEXT,
+  `path` VARCHAR(255), -- optional: e.g., "address.city"
+  `entity_type` VARCHAR(50), -- e.g., "user", "company", "submission"
+  `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_node_id` (`node_id`),
+  KEY `idx_collection_id` (`collection_id`),
+  KEY `idx_key` (`key`),
+  KEY `idx_entity_type` (`entity_type`),
+  KEY `idx_key_value` (`key`, `value`(255)),
+  KEY `idx_node_key` (`node_id`, `key`)
 );
 
 -- Legacy relationship table (deprecated in favor of JSON storage)
@@ -69,6 +107,7 @@ api/
 │   ├── RelationshipResolver.php # Data hydration
 │   ├── ReverseRelationshipSync.php # Bidirectional sync
 │   ├── ValidationService.php    # Data validation
+│   ├── MetaValueSyncService.php # Meta values extraction & querying
 │   └── AuditService.php    # Change tracking
 ├── models/                 # Data Models
 │   ├── Node.php           # Legacy node class (deprecated)
@@ -458,6 +497,76 @@ class ReverseRelationshipSync
 }
 ```
 
+### **🔍 MetaValueSyncService** - Advanced Querying & Search
+**Purpose**: Extract and sync all data fields to a dedicated table for efficient querying
+
+**Key Innovation**: **Flattened Data Structure**
+- **Automatic extraction**: Every field in `node.data` becomes a separate meta_values record
+- **Efficient querying**: SQL queries across all data without JSON parsing
+- **Advanced search**: Complex multi-field searches with optimal performance
+
+```php
+class MetaValueSyncService
+{
+    /**
+     * Sync node data to meta_values table
+     */
+    public function sync($node)
+    {
+        $nodeId = $node['id'];
+        $type = $node['type'];
+        $data = $node['data'];
+
+        // 1. Clear old values
+        $this->clearNodeValues($nodeId);
+
+        // 2. Extract each field to meta_values
+        foreach ($data as $key => $value) {
+            // Skip hydrated fields (__ prefixed)
+            if (strpos($key, '__') === 0) continue;
+            
+            // Insert each field as separate record
+            $this->insertMetaValue($nodeId, $type, $key, $value);
+        }
+    }
+    
+    /**
+     * Advanced search capabilities
+     */
+    public function searchByMetaValue($key, $value, $entityType = null)
+    {
+        // Find all nodes with specific field value
+        // Example: Find all companies in "Technology" industry
+        $query = "SELECT DISTINCT node_id FROM meta_values 
+                  WHERE `key` = ? AND `value` = ?";
+        
+        if ($entityType) {
+            $query .= " AND entity_type = ?";
+        }
+        
+        return $this->executeQuery($query, $params);
+    }
+}
+```
+
+**Usage Examples**:
+```php
+// Find all technology companies
+$techCompanies = $metaSync->searchByMetaValue('industry', 'Technology', 'company');
+
+// Find all users with specific email
+$users = $metaSync->searchByMetaValue('email', 'john@example.com', 'user');
+
+// Advanced multi-criteria search
+SELECT DISTINCT mv.node_id 
+FROM meta_values mv 
+WHERE mv.node_id IN (
+    SELECT node_id FROM meta_values WHERE `key` = 'industry' AND `value` = 'Technology'
+) AND mv.node_id IN (
+    SELECT node_id FROM meta_values WHERE `key` = 'employees_count' AND `value` > '100'
+);
+```
+
 ### **✅ ValidationService** - Data Integrity
 **Purpose**: Comprehensive data validation before save
 
@@ -558,6 +667,25 @@ PUT    /api-nodes/node/update-nodes-batch.php # Batch update
 ```
 GET /api-nodes/node/get-collection-options.php?collectionId=X&labelField=name
 # Returns: [{"label": "John Doe", "value": "14"}, ...]
+```
+
+### **Meta Values Querying**
+```
+GET /api-nodes/node/meta-values.php?action=search&key=industry&value=Technology&entity_type=company
+# Search nodes by key-value pairs
+
+GET /api-nodes/node/meta-values.php?action=node_meta&node_id=123
+# Get all meta values for specific node
+
+GET /api-nodes/node/meta-values.php?action=statistics
+# Get meta values statistics
+
+GET /api-nodes/node/meta-values.php?action=cleanup
+# Clean up orphaned meta values
+
+POST /api-nodes/node/meta-values.php?action=advanced_search
+# Advanced multi-criteria search
+Body: [{"key": "industry", "value": "Technology"}, {"key": "employees_count", "value": "150"}]
 ```
 
 ### **System Monitoring**

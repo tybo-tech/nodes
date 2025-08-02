@@ -1,10 +1,10 @@
 import { Injectable } from '@angular/core';
-import { INode, ICollection, IField, IGroup } from '../../models/schema';
+import { INode, ICollection, IField, IGroup, IFieldType } from '../../models/schema';
 
 export interface TableColumn {
   key: string;
   label: string;
-  type: 'text' | 'textarea' | 'number' | 'date' | 'select' | 'checkbox' | 'json' | 'id' | 'type' | 'created';
+  type:IFieldType;
   width?: string;
   sortable?: boolean;
   searchable?: boolean;
@@ -139,12 +139,12 @@ export class TableConfigurationService {
    * Get default table configuration when no collection schema is available
    */
   private getDefaultTableConfig(): TableConfiguration {
-    const defaultColumns = [
+    const defaultColumns: TableColumn[] = [
       ...this.getSystemColumns(),
       {
         key: 'created_at',
         label: 'Created',
-        type: 'created' as const,
+        type: 'created' as IFieldType,
         width: '150px',
         sortable: true,
         searchable: false

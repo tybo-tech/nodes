@@ -21,14 +21,8 @@ export interface IHydratedNode extends INode {
 export interface IField {
   key: string; // e.g., "name", "registration_number"
   label: string; // Human-friendly name
-  type:
-    | 'text'
-    | 'textarea'
-    | 'number'
-    | 'select'
-    | 'checkbox'
-    | 'date'
-    | 'json'; // Field input type
+  type: IFieldType;
+  // Field input type
   required?: boolean;
   options?: string[]; // Static options for select-type
   placeholder?: string;
@@ -46,6 +40,18 @@ export interface IField {
   reverseField?: string; // Field name in target collection for bidirectional sync
 }
 
+export type IFieldType =
+  | 'text'
+  | 'textarea'
+  | 'number'
+  | 'select'
+  | 'checkbox'
+  | 'id'  // for internal use, not user input
+  | 'type' // e.g., "company", "director"
+  | 'system' // system-generated fields
+  | 'table'
+  | 'date'
+  | 'json';
 export interface IGroup {
   id: string; // unique identifier
   name: string; // e.g., "Personal Details", "Contact Details"
@@ -94,4 +100,24 @@ export interface IRelationship {
   to_node_id: number;
   relation_type: string;
   created_at?: string;
+}
+
+export interface ITableField {
+  key: string;
+  label: string;
+  type: 'table';
+  columns: ITableColumn[]; // for inline subform table
+  required?: boolean;
+  placeholder?: string;
+  helpText?: string;
+}
+
+export interface ITableColumn {
+  key: string; // e.g., "company"
+  label: string; // e.g., "Company Name"
+  type: 'text' | 'number' | 'date' | 'select' | 'boolean' | 'json'; // field types
+  required?: boolean;
+  placeholder?: string;
+  helpText?: string;
+  options?: string[]; // for select type
 }

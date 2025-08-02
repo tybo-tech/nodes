@@ -1,4 +1,46 @@
+-- phpMyAdmin SQL Dump
+-- version 5.2.2
+-- https://www.phpmyadmin.net/
+--
+-- Host: mysql
+-- Generation Time: Aug 02, 2025 at 08:26 AM
+-- Server version: 8.0.43
+-- PHP Version: 8.2.27
 
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+
+--
+-- Database: `docker`
+--
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `meta_values`
+--
+
+CREATE TABLE `meta_values` (
+  `id` int NOT NULL,
+  `node_id` int NOT NULL,
+  `collection_id` int DEFAULT NULL,
+  `key` varchar(255) DEFAULT NULL,
+  `value` text,
+  `path` varchar(255) DEFAULT NULL,
+  `entity_type` varchar(50) DEFAULT NULL,
+  `created_at` datetime DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `nodes`
 --
 
@@ -11,76 +53,62 @@ CREATE TABLE `nodes` (
   `updated_at` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
--- --------------------------------------------------------
-
 --
--- Table structure for table `node_relationships`
+-- Dumping data for table `nodes`
 --
 
-CREATE TABLE `node_relationships` (
-  `id` int NOT NULL,
-  `from_node_id` int DEFAULT NULL,
-  `to_node_id` int DEFAULT NULL,
-  `relation_type` varchar(50) DEFAULT NULL,
-  `created_at` datetime DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
-
-
-CREATE TABLE `user` (
-  `UserId` varchar(225) NOT NULL,
-  `CompanyId` varchar(225) DEFAULT NULL,
-  `UserType` varchar(30) NOT NULL,
-  `Name` varchar(100) NOT NULL,
-  `Surname` varchar(50) NOT NULL,
-  `Email` varchar(500) NOT NULL,
-  `PhoneNumber` varchar(225) DEFAULT NULL,
-  `Password` varchar(100) NOT NULL,
-  `Dp` text,
-  `CreateDate` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  `CreateUserId` varchar(225) NOT NULL,
-  `ModifyDate` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  `ModifyUserId` varchar(225) NOT NULL,
-  `StatusId` int NOT NULL,
-  `UserToken` varchar(600) DEFAULT NULL,
-  `AddressLineHome` text,
-  `AddressUrlHome` text,
-  `AddressLineWork` text,
-  `AddressUrlWork` text
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+INSERT INTO `nodes` (`id`, `type`, `data`, `parent_id`, `created_at`, `updated_at`) VALUES
+(4, 'collection', '{\"name\": \"Companies\", \"type\": \"collection\", \"fields\": [{\"key\": \"name_mdoqqw2v_6ku48m\", \"type\": \"text\", \"label\": \"Name\", \"source\": \"static\", \"options\": [], \"multiple\": false, \"required\": false, \"labelField\": \"name\", \"valueField\": \"id\", \"placeholder\": \"\", \"defaultValue\": \"\"}, {\"key\": \"director_mdp96kt7_o0ykt1\", \"type\": \"select\", \"label\": \"Director\", \"source\": \"collection\", \"options\": [], \"multiple\": false, \"required\": true, \"labelField\": \"e_mdp92oob_abrt2q\", \"valueField\": \"id\", \"placeholder\": \"\", \"defaultValue\": \"\", \"sourceCollectionId\": \"6\"}, {\"key\": \"director_mdp9luhb_70x6c5\", \"type\": \"select\", \"label\": \"Directors\", \"source\": \"collection\", \"options\": [], \"multiple\": true, \"required\": false, \"labelField\": \"e_mdp92oob_abrt2q\", \"valueField\": \"id\", \"placeholder\": \"\", \"defaultValue\": \"\", \"sourceCollectionId\": \"6\"}], \"groups\": [], \"targetType\": \"custom\"}', NULL, '2025-07-29 15:44:14', '2025-07-30 01:06:29'),
+(5, '4', '{\"name_mdoqqw2v_6ku48m\": \"Kiti\", \"director_mdp96kt7_o0ykt1\": \"7\", \"director_mdp9luhb_70x6c5\": [8]}', NULL, '2025-07-29 16:18:27', '2025-07-30 01:08:48'),
+(6, 'collection', '{\"name\": \"User\", \"type\": \"collection\", \"fields\": [{\"key\": \"e_mdp92vqw_epxejk\", \"type\": \"text\", \"label\": \"Email\", \"source\": \"static\", \"groupId\": \"p_mdp9fm22_yzdue2\", \"options\": [], \"multiple\": false, \"required\": false, \"labelField\": \"name\", \"valueField\": \"id\", \"placeholder\": \"\", \"defaultValue\": \"\"}, {\"key\": \"e_mdp92oob_abrt2q\", \"type\": \"text\", \"label\": \"Name\", \"source\": \"static\", \"groupId\": \"p_mdp9fm22_yzdue2\", \"options\": [], \"multiple\": false, \"required\": true, \"labelField\": \"name\", \"valueField\": \"id\", \"placeholder\": \"\", \"defaultValue\": \"\"}, {\"key\": \"g_mdp93419_6q9yd8\", \"type\": \"select\", \"label\": \"Gender\", \"source\": \"static\", \"groupId\": \"p_mdp9fm22_yzdue2\", \"options\": [\"Male\", \"Female\"], \"multiple\": false, \"required\": true, \"labelField\": \"name\", \"valueField\": \"id\", \"placeholder\": \"\", \"defaultValue\": \"\"}], \"groups\": [{\"id\": \"p_mdp9fm22_yzdue2\", \"name\": \"Personal Details\", \"order\": 0, \"description\": \"\"}], \"targetType\": \"custom\"}', NULL, '2025-07-30 00:52:32', '2025-07-30 01:02:11'),
+(7, '6', '{\"e_mdp92oob_abrt2q\": \"Ndumiso\", \"e_mdp92vqw_epxejk\": \"ndu@mail.com\", \"g_mdp93419_6q9yd8\": \"Male\", \"p_mdp92z9t_ejvg7s\": \"0842529472\"}', NULL, '2025-07-30 00:53:13', '2025-07-30 00:53:13'),
+(8, '6', '{\"e_mdp92oob_abrt2q\": \"John Doe\", \"e_mdp92vqw_epxejk\": \"accountstt@tybo.co.za\", \"g_mdp93419_6q9yd8\": \"Male\"}', NULL, '2025-07-30 01:05:54', '2025-07-30 01:06:57');
 
 --
--- Dumping data for table `user`
+-- Indexes for dumped tables
 --
 
-INSERT INTO `user` (`UserId`, `CompanyId`, `UserType`, `Name`, `Surname`, `Email`, `PhoneNumber`, `Password`, `Dp`, `CreateDate`, `CreateUserId`, `ModifyDate`, `ModifyUserId`, `StatusId`, `UserToken`, `AddressLineHome`, `AddressUrlHome`, `AddressLineWork`, `AddressUrlWork`) VALUES
-('59f533b9-dcef-11ed-b285-ac1f6be20cd4', 'f012a111-0476-11eb-bac2-c2cf57e9c3fe', 'Admin', 'administration account', '', 'admin@rbttacesd.co.za', '0414513701', 'admin@rbttacesd.co.za', 'https://gtrent.tybo.co.za/api//api/upload/uploads/1674620509magicpattern-KfFmwa7m5VQ-unsplash.jpg', '2023-04-17 09:13:23', 'add-by-admin', '2023-04-17 09:13:23', 'add-by-admin', 1, 'ad60dcd539b80f5c4cde631835c45224', '', '', '', 'info@trentcompressors.com'),
-('74fcfd49-726a-11ee-869d-ac1f6b69cffc', 'f012a111-0476-11eb-bac2-c2cf57e9c3fe', 'Admin', 'Sanele Mthembu', '', 'reception@south32esdcentre.co.za', '', 'reception@south32esdcentre.co.za', 'https://gtrent.tybo.co.za/api//api/upload/uploads/1674620509magicpattern-KfFmwa7m5VQ-unsplash.jpg', '2023-10-24 14:40:04', 'add-by-admin', '2023-10-24 14:40:04', 'add-by-admin', 1, 'b999b44360fbfd872e1f98052389427c', '', '', '', ''),
-('84ff073b-726a-11ee-869d-ac1f6b69cffc', 'f012a111-0476-11eb-bac2-c2cf57e9c3fe', 'Admin', 'Nomqhenyo  Biyela', '', 'coordinator@south32esdcentre.co.za', '', 'coordinator@south32esdcentre.co.za', 'https://gtrent.tybo.co.za/api//api/upload/uploads/1674620509magicpattern-KfFmwa7m5VQ-unsplash.jpg', '2023-10-24 14:40:31', 'add-by-admin', '2023-12-12 11:22:23', 'add-by-admin', 1, '8267dc273c3214145d2475b326d55158', '', '', '', ''),
-('a5181c5e-726a-11ee-869d-ac1f6b69cffc', 'f012a111-0476-11eb-bac2-c2cf57e9c3fe', 'Admin', 'Marius Wilken', '', 'advisor1@south32esdcentre.co.za', '', 'advisor1@south32esdcentre.co.za', 'https://gtrent.tybo.co.za/api//api/upload/uploads/1674620509magicpattern-KfFmwa7m5VQ-unsplash.jpg', '2023-10-24 14:41:25', 'add-by-admin', '2023-10-24 14:41:25', 'add-by-admin', 1, '23f05ed34d039b333dcb738cdfd2a409', '', '', '', ''),
-('b20fe236-726a-11ee-869d-ac1f6b69cffc', 'f012a111-0476-11eb-bac2-c2cf57e9c3fe', 'Admin', 'Celamandla Buthelezi', '', 'advisor2@south32esdcentre.co.za', '', 'advisor2@south32esdcentre.co.za', 'https://gtrent.tybo.co.za/api//api/upload/uploads/1674620509magicpattern-KfFmwa7m5VQ-unsplash.jpg', '2023-10-24 14:41:47', 'add-by-admin', '2023-10-24 14:41:47', 'add-by-admin', 1, '7a3de640174f68ef3dd196371fa2fa50', '', '', '', ''),
-('be5766c8-726a-11ee-869d-ac1f6b69cffc', 'f012a111-0476-11eb-bac2-c2cf57e9c3fe', 'Admin', 'Nellenie Naidoo', '', 'nellenie@south32esdcentre.co.za', '', 'nellenie@south32esdcentre.co.za', 'https://gtrent.tybo.co.za/api//api/upload/uploads/1674620509magicpattern-KfFmwa7m5VQ-unsplash.jpg', '2023-10-24 14:42:08', 'add-by-admin', '2023-10-24 14:42:08', 'add-by-admin', 1, '5565c880a618211cd95827d1609b5198', '', '', '', ''),
-('c8e049de-726a-11ee-869d-ac1f6b69cffc', 'f012a111-0476-11eb-bac2-c2cf57e9c3fe', 'Admin', 'Linda Naicker', '', 'linda@dbas.co.za', '', 'linda@dbas.co.za', 'https://gtrent.tybo.co.za/api//api/upload/uploads/1674620509magicpattern-KfFmwa7m5VQ-unsplash.jpg', '2023-10-24 14:42:25', 'add-by-admin', '2023-10-24 14:42:25', 'add-by-admin', 1, 'eb2d45fd9f736e8b3aef5c55b76f2e80', '', '', '', ''),
-('d317523e-726a-11ee-869d-ac1f6b69cffc', 'f012a111-0476-11eb-bac2-c2cf57e9c3fe', 'Admin', 'Krian Naidoo', '', 'krian@rbttac.co.za', '', 'krian@rbttac.co.za', 'https://gtrent.tybo.co.za/api//api/upload/uploads/1674620509magicpattern-KfFmwa7m5VQ-unsplash.jpg', '2023-10-24 14:42:42', 'add-by-admin', '2023-10-24 14:46:50', 'add-by-admin', 1, '66cc95bacd3d00d00ba7c6c620f71bf1', '', '', '', '');
+--
+-- Indexes for table `meta_values`
+--
+ALTER TABLE `meta_values`
+  ADD PRIMARY KEY (`id`);
 
-
+--
+-- Indexes for table `nodes`
+--
 ALTER TABLE `nodes`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indexes for table `node_relationships`
+-- AUTO_INCREMENT for dumped tables
 --
-ALTER TABLE `node_relationships`
-  ADD PRIMARY KEY (`id`);
 
-ALTER TABLE `user`
-  ADD PRIMARY KEY (`UserId`);
+--
+-- Indexes for table `meta_values`
+--
+ALTER TABLE `meta_values`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_node_id` (`node_id`),
+  ADD KEY `idx_collection_id` (`collection_id`),
+  ADD KEY `idx_key` (`key`),
+  ADD KEY `idx_entity_type` (`entity_type`),
+  ADD KEY `idx_key_value` (`key`, `value`(255)),
+  ADD KEY `idx_node_key` (`node_id`, `key`);
 
+--
+-- AUTO_INCREMENT for table `meta_values`
+--
+ALTER TABLE `meta_values`
+  MODIFY `id` int NOT NULL AUTO_INCREMENT;
 
+--
+-- AUTO_INCREMENT for table `nodes`
+--
 ALTER TABLE `nodes`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+COMMIT;
 
-
-ALTER TABLE `node_relationships`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT;
-
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
